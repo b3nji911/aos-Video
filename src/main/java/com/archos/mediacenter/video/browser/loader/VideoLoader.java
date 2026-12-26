@@ -261,6 +261,12 @@ public abstract class VideoLoader extends CursorLoader implements CompatAndSDKCu
             sb.append(LoaderUtils.HIDE_WATCHED_FILTER);
         }
 
+        String excluded = com.archos.mediacenter.video.home.ExcludedFolders.selection(getContext());
+        if (!excluded.isEmpty()) {
+            if (sb.length()>0) { sb.append(" AND "); }
+            sb.append(excluded);
+        }
+
         return sb.toString();
     }
 

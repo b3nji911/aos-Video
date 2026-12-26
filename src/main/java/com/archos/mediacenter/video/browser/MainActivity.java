@@ -496,7 +496,12 @@ public class MainActivity extends BrowserActivity implements ExternalPlayerWithR
                     f.setArguments(args);
                     BrowserCategory category = (BrowserCategory) getSupportFragmentManager().findFragmentById(R.id.category);
                     category.clearCheckedItem(); // a category may have be selected previously
-                    category.startContent(f);
+                    // Posted twice so it runs after the category list has restored its own page.
+                    View decor = getWindow().getDecorView();
+                    decor.post(() -> decor.post(() -> {
+                        if (!isFinishing() && !getSupportFragmentManager().isStateSaved())
+                            category.startContent(f);
+                    }));
                 }
                 // Open a file
                 else {

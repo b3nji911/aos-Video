@@ -18,6 +18,15 @@
         android:title="@string/UiLang_title"
         app:iconSpaceReserved="false"/>
 
+    <Preference
+        android:key="excluded_folders"
+        android:title="@string/home_excluded_folders"
+        app:iconSpaceReserved="false">
+        <intent
+            android:targetPackage="org.courville.nova"
+            android:targetClass="com.archos.mediacenter.video.home.ExcludedFoldersActivity" />
+    </Preference>
+
     <PreferenceScreen
         android:key="preferences_category_video"
         android:title="@string/preferences_category_video"

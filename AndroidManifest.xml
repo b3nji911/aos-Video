@@ -141,6 +141,16 @@
             android:theme="@style/ArchosThemeLauncher" />
 
         <activity
+            android:name=".home.HomeActivity"
+            android:launchMode="singleTask"
+            android:taskAffinity="archos.task.video"
+            android:theme="@style/ArchosThemeLauncher" />
+
+        <activity
+            android:name=".home.ExcludedFoldersActivity"
+            android:theme="@style/ArchosThemeLauncher" />
+
+        <activity
             android:name=".browser.MainActivity"
             android:configChanges="keyboard|keyboardHidden"
             android:launchMode="singleTask"

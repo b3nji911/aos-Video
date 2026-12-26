@@ -1,0 +1,51 @@
+name: Build APK
+on:
+  push:
+    branches: [ netflix-ui ]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+    - uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    - name: Install build tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ninja-build nasm meson maven build-essential pkg-config
+        sudo curl -fsSL -o /usr/local/bin/repo https://storage.googleapis.com/git-repo-downloads/repo
+        sudo chmod a+x /usr/local/bin/repo
+    - name: Fetch Nova sources
+      run: |
+        mkdir nova && cd nova
+        git config --global user.name build
+        git config --global user.email build@example.com
+        git config --global color.ui false
+        repo init -u https://github.com/nova-video-player/aos-AVP -b nova -m v6_6.xml --depth=1
+        repo sync -j4
+    - name: Use this fork's interface
+      uses: actions/checkout@v4
+      with:
+        path: fork
+    - name: Put it in place
+      run: |
+        rm -rf nova/Video
+        mv fork nova/Video
+    # Same signing key on every build, so a new APK installs over the old one.
+    - uses: actions/cache@v4
+      with:
+        path: ~/.android/debug.keystore
+        key: debug-keystore-v1
+    - name: Build
+      run: |
+        export ANDROID_SDK_ROOT="$ANDROID_HOME"
+        cd nova/Video
+        ./gradlew assembleNoamazonDebug
+    - uses: actions/upload-artifact@v4
+      with:
+        name: apk-arm64
+        path: nova/Video/build/outputs/apk/noamazon/debug/*arm64*.apk
+        if-no-files-found: error

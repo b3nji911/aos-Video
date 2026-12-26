@@ -59,6 +59,11 @@ public class EntryActivity extends AppCompatActivity {
             activityToLaunch = MainActivityLeanback.class;
         } else {
             activityToLaunch = MainActivity.class;
+            // Links and app shortcuts still go to the library browser.
+            String action = getIntent().getAction();
+            if (getIntent().getData() == null && (action == null || Intent.ACTION_MAIN.equals(action))) {
+                activityToLaunch = com.archos.mediacenter.video.home.HomeActivity.class;
+            }
         }
 
         final Intent originIntent = getIntent();
